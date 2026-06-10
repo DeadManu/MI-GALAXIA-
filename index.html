@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería de Recuerdos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Botón para controlar la música -->
+  <button id="music-button">♪ Música triste</button>
+  <audio id="bg-music" src="assets/musica_triste.wav" loop preload="auto"></audio>
+
+  <!-- Capas de galaxia giratorias y estrellas -->
+  <div id="galaxy-layers">
+    <div class="galaxy-layer layer1"></div>
+    <div class="galaxy-layer layer2"></div>
+  </div>
+  <div id="star-container"></div>
+
+  <!-- Contenedor de secciones de fotos -->
+  <div id="slides"></div>
+
+  <script src="js/photos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* Fondo de galaxia con colores y degradado */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background: radial-gradient(ellipse at bottom, #253468 0%, #0a0c23 70%, #01021a 100%);
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  color: #fff;
+}
+
+/* Botón para la música */
+#music-button {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+/* Contenedor de la galaxia y estrellas */
+#galaxy-layers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.galaxy-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 50%;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+.layer1 {
+  width: 600px;
+  height: 600px;
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at center, rgba(153, 102, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: spin1 120s linear infinite;
+}
+
+.layer2 {
+  width: 900px;
+  height: 900px;
+  background:
+    radial-gradient(circle at center, rgba(0, 135, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(circle at center, rgba(255, 0, 128, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: spin2 180s linear infinite;
+}
+
+@keyframes spin1 {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes spin2 {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+#star-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px 2px rgba(255, 255, 255, 0.6);
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Estilo de las secciones de fotos */
+#slides {
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+  padding: 20px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+.section img {
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+  object-fit: contain;
+}
